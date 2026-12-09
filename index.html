@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Verse – Parents, Teachers and Students in One Place</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏫</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#16224d;--mut:#55608a;--line:#dbe2f2;--pri:#2b3a8f;--on:#fff;--acc:#ffc93c;--ok:#1f8a63;--warn:#c4502c;--soft:#e8edfb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1530;--card:#1a2247;--ink:#eef1ff;--mut:#a7b0d8;--line:#2f3a6b;--pri:#8fa0ff;--on:#0f1530;--acc:#ffc93c;--ok:#4cd0a0;--warn:#ff9a78;--soft:#252f5f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1530;--card:#1a2247;--ink:#eef1ff;--mut:#a7b0d8;--line:#2f3a6b;--pri:#8fa0ff;--on:#0f1530;--acc:#ffc93c;--ok:#4cd0a0;--warn:#ff9a78;--soft:#252f5f;color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.2;margin:0 0 .4em}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.15rem}
+p{margin:0 0 .7em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+nav{background:var(--pri);color:var(--on);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{font:800 1.3rem "Baloo 2",sans-serif;padding:4px 10px 12px;line-height:1.1}
+.brand small{display:block;font:600 .8rem Nunito,sans-serif;opacity:.85}
+nav button.t{display:flex;gap:12px;align-items:center;background:none;border:0;color:inherit;padding:12px;border-radius:12px;text-align:left;font-weight:700;font-size:1rem}
+nav button.t span.i{font-size:1.4rem;width:1.8rem;text-align:center}
+nav button.t[aria-current=page]{background:var(--acc);color:#16224d}
+nav .sp{flex:1}
+main{padding:22px clamp(14px,3vw,36px) 40px;max-width:1000px;width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar .ctl{display:flex;gap:8px;flex-wrap:wrap}
+select,.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.big{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;min-height:120px;font-weight:700}
+.big .i{font-size:2rem}.big small{font-weight:400;color:var(--mut)}
+.big:hover{border-color:var(--pri)}
+.today{background:var(--pri);color:var(--on);border-radius:20px;padding:22px;margin-bottom:18px}
+.today h2{color:inherit}
+.ev{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.25)}
+.ev:first-of-type{border-top:0}
+.ev .tm{font:800 1.1rem "Baloo 2",sans-serif;min-width:78px;color:var(--acc)}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.85rem;background:var(--soft)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}
+.btn{background:var(--pri);color:var(--on);border:0;border-radius:12px;padding:12px 20px;font-weight:700}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.acc{background:var(--acc);color:#16224d}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.bar2{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;min-width:90px}
+.bar2 i{display:block;height:100%;background:var(--ok)}
+.vid{display:flex;gap:14px;align-items:center}
+.thumb{width:110px;height:68px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.8rem;flex:none}
+.rec{color:var(--warn);font-weight:700;font-size:.85rem}
+.chat{max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;background:var(--soft)}
+.m.me{align-self:flex-end;background:var(--pri);color:var(--on)}
+input[type=text],textarea,select.f{width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px}
+input[type=time],input[type=number]{width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.tonly input[type=text]{margin-top:8px}
+textarea{min-height:90px}
+.hide{display:none}
+.note{color:var(--mut);font-size:.95rem}
+.ok-msg{color:var(--ok);font-weight:700;margin-top:8px}
+.tour{background:var(--soft);border-radius:16px;padding:16px;margin-bottom:18px}
+.tour ol{margin:.4em 0 0;padding-left:1.3em}
+@media (max-width:760px){
+ .app{grid-template-columns:1fr}
+ nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;gap:2px}
+ nav .brand,nav .sp{display:none}
+ nav button.t{flex-direction:column;gap:0;padding:6px 10px;font-size:.72rem;min-width:66px;text-align:center}
+ main{padding-bottom:110px}
+ h1{font-size:1.6rem}
+}
+#land,#login{min-height:100vh}
+.lh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px clamp(14px,4vw,48px);background:var(--pri);color:var(--on)}
+.lb{font:800 1.3rem "Baloo 2",sans-serif}.lb small{font:600 .8rem Nunito,sans-serif;margin-left:8px}
+.hero{padding:clamp(30px,7vw,80px) clamp(14px,4vw,48px);background:var(--pri);color:var(--on)}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);max-width:16ch}
+.hero p{max-width:52ch;font-size:1.15rem}
+.sec{padding:34px clamp(14px,4vw,48px);max-width:1100px;margin:0 auto}
+.lg{max-width:440px;margin:0 auto;padding:40px 16px}
+.lg label,.sec label{display:block;font-weight:700;margin:12px 0 4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="land">
+<header class="lh"><span class="lb">Study Verse</span><span class="row"><button class="btn alt" data-v="login">Log in</button><button class="btn acc" data-v="demo">Try the demo</button></span></header>
+<div class="hero"><h1>School and home, finally on the same page.</h1><p>Marks, attendance, recorded lessons and teacher meetings in one simple app that every parent can use, in their own language.</p><div class="row"><button class="btn acc" data-v="form">Request a school demo</button><button class="btn alt" data-v="demo">Explore the app</button></div></div>
+<div class="sec"><h2>Everything parents and teachers need</h2><div class="grid">
+<div class="card"><h3>📊 Marks and progress</h3><p>Parents see results the day teachers enter them.</p></div>
+<div class="card"><h3>💬 Easy teacher contact</h3><p>Join the online PTM, or message the teacher if you missed it.</p></div>
+<div class="card"><h3>🎬 Recorded lessons</h3><p>Every class is recorded, so children can rewatch the explanation.</p></div>
+<div class="card"><h3>✅ Attendance</h3><p>Marked in seconds. Parents are told the same day.</p></div>
+<div class="card"><h3>🌐 Many languages</h3><p>English, Hindi, Telugu, Tamil, Kannada, Marathi and Bengali.</p></div>
+<div class="card"><h3>🤖 AI helper</h3><p>Guides first-time users and gives art ideas.</p></div></div></div>
+<div class="sec"><h2>What most school apps do not have</h2><div class="card"><p>📅 Upcoming events shown on the home page every day.</p><p>🧑‍🏫 A private Teacher Zone with teaching guides, homework checking and worksheets.</p><p>🧭 A guided first visit, large buttons and a bigger-text mode for people new to apps.</p></div></div>
+<div class="sec" id="dform"><h2>Bring Study Verse to your school</h2><div class="card" style="max-width:520px">
+<label for="dn">School name</label><input type="text" id="dn">
+<label for="dc">Your name and phone or email</label><input type="text" id="dc">
+<label for="ds">Number of students</label><input type="text" id="ds">
+<div class="row" style="margin-top:14px"><button class="btn" id="dsend">Request a demo</button></div><p class="ok-msg hide" id="dmsg"></p></div></div>
+<p class="note" style="text-align:center;padding:20px">© Study Verse</p>
+</div>
+
+<div id="login" class="hide"><div class="lg"><h1>Log in</h1><p class="note">Choose who you are.</p>
+<div class="row" id="roles"><button class="chip" data-r="Parent" aria-pressed="true">Parent</button><button class="chip" data-r="Student" aria-pressed="false">Student</button><button class="chip" data-r="Teacher" aria-pressed="false">Teacher</button></div>
+<label for="lu">Phone number or school ID</label><input type="text" id="lu">
+<label for="lp">Password or OTP</label><input type="text" id="lp">
+<div class="row" style="margin-top:16px"><button class="btn" id="lgo">Log in</button><button class="btn alt" data-v="land">Back</button></div>
+<p class="note" style="margin-top:14px"><span id="ln">Demo: any details work. Only teachers can open the Teacher Zone.</span></p></div></div>
+
+<div class="app hide" id="appw">
+<nav aria-label="Main">
+ <div class="brand">Study Verse</div>
+ <button class="t" data-go="home"><span class="i">🏠</span><span data-i="nHome">Home</span></button>
+ <button class="t" data-go="marks"><span class="i">📊</span><span data-i="nMarks">Marks</span></button>
+ <button class="t" data-go="att"><span class="i">✅</span><span data-i="nAtt">Attendance</span></button>
+ <button class="t" data-go="lessons"><span class="i">🎬</span><span data-i="nLessons">Lessons</span></button>
+ <button class="t" data-go="ptm"><span class="i">💬</span><span data-i="nPtm">Meet Teacher</span></button>
+ <button class="t" data-go="teacher" id="navT"><span class="i">🧑‍🏫</span><span data-i="nTeach">Teacher Zone</span></button>
+ <button class="t" data-go="ai"><span class="i">🤖</span><span data-i="nAi">Ask Study Verse</span></button>
+ <button class="t" data-v="out"><span class="i">🚪</span><span>Log out</span></button>
+</nav>
+
+<main>
+<div class="bar">
+ <div><span class="pill" id="who">Parent of Aarav K. · Class 8-B</span></div>
+ <div class="ctl">
+  <select id="lang" aria-label="Language">
+   <option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="mr">मराठी</option><option value="bn">বাংলা</option>
+  </select>
+  <button class="chip" id="big" aria-pressed="false">A+ Bigger text</button>
+ </div>
+</div>
+
+<!-- HOME -->
+<section id="home">
+ <h1 data-i="hi">Good morning! Here is today.</h1>
+ <div class="today" aria-live="polite">
+  <h2 data-i="evT">Today's events</h2>
+  <div class="ev"><span class="tm">9:00 AM</span><div><b>Morning assembly</b><br>Main ground · Class 8 to 10</div></div>
+  <div class="ev"><span class="tm">11:30 AM</span><div><b>Science Fair setup</b><br>Bring your model and chart paper</div></div>
+  <div class="ev"><span class="tm">3:00 PM</span><div><b>Cricket practice</b><br>Sports field</div></div>
+  <div class="ev"><span class="tm">6:30 PM</span><div><b>Online PTM, Class 8-B</b><br>Join from the Meet Teacher page</div></div>
+ </div>
+ <div class="tour" id="tour">
+  <b data-i="firstT">New here? Three easy steps</b>
+  <ol><li>Tap a big button below.</li><li>Need help? Tap <b>Ask Origin</b> and type your question in any language.</li><li>Change language at the top any time.</li></ol>
+  <button class="btn alt" style="margin-top:10px" id="hideTour">Got it</button>
+ </div>
+ <div class="grid">
+  <button class="big" data-go="marks"><span class="i">📊</span>Marks<small>Latest results and progress</small></button>
+  <button class="big" data-go="att"><span class="i">✅</span>Attendance<small>Present days this term</small></button>
+  <button class="big" data-go="lessons"><span class="i">🎬</span>Recorded lessons<small>Watch the teacher's explanation again</small></button>
+  <button class="big" data-go="ptm"><span class="i">💬</span>Talk to a teacher<small>Join PTM or send a message</small></button>
+ </div>
+ <div class="card tonly hide" style="margin-top:16px"><h3>Add an event (teachers)</h3><input type="text" id="et" placeholder="Event name"><input type="time" id="etm" aria-label="Time"><input type="text" id="ep" placeholder="Place"><div class="row" style="margin-top:10px"><button class="btn" id="eadd">Add to today</button></div></div>
+ <div class="card" style="margin-top:16px"><h3>School notices</h3>
+  <p>📌 Unit test 2 starts Monday. Syllabus is posted under Lessons.</p>
+  <p>🎨 Art week: send your drawing to the Art Helper in Ask Study Verse.</p>
+ </div>
+</section>
+
+<!-- MARKS -->
+<section id="marks" class="hide">
+ <h1 data-i="nMarks">Marks</h1>
+ <div class="card scroll"><table>
+  <tr><th>Subject</th><th>Unit test 1</th><th>Progress</th><th>Grade</th></tr>
+  <tr><td>Mathematics</td><td>46 / 50</td><td><div class="bar2"><i style="width:92%"></i></div></td><td><span class="pill ok">A+</span></td></tr>
+  <tr><td>Science</td><td>41 / 50</td><td><div class="bar2"><i style="width:82%"></i></div></td><td><span class="pill ok">A</span></td></tr>
+  <tr><td>English</td><td>37 / 50</td><td><div class="bar2"><i style="width:74%"></i></div></td><td><span class="pill">B+</span></td></tr>
+  <tr><td>Social Studies</td><td>29 / 50</td><td><div class="bar2"><i style="width:58%;background:var(--warn)"></i></div></td><td><span class="pill warn">C</span></td></tr>
+ </table></div>
+ <div class="card tonly hide"><h3>Add marks (teachers)</h3><input type="text" id="ms" placeholder="Student name"><input type="text" id="msub" placeholder="Subject"><div class="row"><input type="number" id="msc" placeholder="Score" style="flex:1"><input type="number" id="mout" placeholder="Out of" style="flex:1"></div><div class="row" style="margin-top:10px"><button class="btn" id="madd">Save marks</button></div></div>
+ <div class="card"><h3>What this means</h3><p>Strong in Mathematics and Science. Social Studies needs a little practice: watch the recorded lessons for Chapter 4.</p>
+ <button class="btn" data-go="lessons">Open Social Studies lessons</button></div>
+</section>
+
+<!-- ATTENDANCE -->
+<section id="att" class="hide">
+ <h1 data-i="nAtt">Attendance</h1>
+ <div class="grid">
+  <div class="card"><h3>This term</h3><p style="font:800 2.4rem 'Baloo 2'">94%</p><p class="note">47 present · 3 absent</p></div>
+  <div class="card"><h3>Today</h3><p><span class="pill ok">Present</span></p><p class="note">Marked by Mrs. Rao at 9:05 AM</p></div>
+ </div>
+ <div class="card tonly hide"><h3>Mark attendance (teachers)</h3><input type="text" id="as" placeholder="Student name"><select id="ast" class="f" style="margin-top:8px"><option>Present</option><option>Absent</option></select><div class="row" style="margin-top:10px"><button class="btn" id="aadd">Save</button></div></div>
+ <div class="card"><h3>Recent attendance and absence reports</h3><div id="attList"><p class="note">Nothing saved yet.</p></div></div>
+ <div class="card"><h3>Tell the school about an absence</h3>
+  <label for="abs">Reason</label>
+  <select id="abs" class="f"><option>Fever or illness</option><option>Family function</option><option>Travel</option></select>
+  <div class="row" style="margin-top:10px"><button class="btn" id="absBtn">Send to class teacher</button></div>
+  <p class="ok-msg hide" id="absOk">Sent. Your class teacher will see this today.</p>
+ </div>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons" class="hide">
+ <h1 data-i="nLessons">Recorded lessons</h1>
+ <p class="note">Every class is recorded while the teacher explains. Watch again any time.</p>
+ <div class="row" style="margin-bottom:14px" id="subj"></div>
+ <div class="card tonly hide"><h3>Add a lesson (teachers)</h3><input type="text" id="lt" placeholder="Lesson title"><input type="text" id="ls" placeholder="Subject"><video id="prev" class="hide" muted autoplay playsinline style="width:100%;border-radius:12px;margin-top:8px"></video><div class="row" style="margin-top:10px"><button class="btn alt" id="recBtn">⏺ Record with camera</button><input type="file" id="lf" accept="video/*" aria-label="Video file"></div><div class="row" style="margin-top:10px"><button class="btn" id="lsave">Save lesson</button></div><p class="note" id="lmsg"></p></div>
+ <div id="live"></div>
+ <div class="card" id="wsPub"><h3>Worksheets</h3><div id="wsList"><p class="note">No worksheets yet.</p></div></div>
+ <div id="vlist"></div>
+ <div class="card hide" id="player"><h3 id="pt"></h3><div class="thumb" style="width:100%;height:190px;font-size:3.5rem">▶️</div><p class="note" style="margin-top:8px">Demo player. In the live app, the saved class recording plays here, with speed control and subtitles in your language.</p></div>
+</section>
+
+<!-- PTM -->
+<section id="ptm" class="hide">
+ <h1 data-i="nPtm">Meet your teacher</h1>
+ <div class="card"><h3>Online PTM today, 6:30 PM</h3><p>Class 8-B · Mrs. Rao (Class teacher)</p>
+  <div class="row"><button class="btn" id="join">Join the meeting</button><button class="btn alt" id="slot">Book a 10-minute slot</button></div>
+  <p class="ok-msg hide" id="pOk"></p><input type="text" id="bn" placeholder="Child’s name (for booking)" style="margin-top:12px"><div class="row" id="slots" style="margin-top:12px"></div></div>
+ <div class="card"><h3>Missed the PTM? Talk to the teacher</h3>
+  <div class="chat" id="chat"><div class="m">Hello! I am Mrs. Rao. Ask me anything about Aarav's progress.</div></div>
+  <div class="row" style="margin-top:8px"><input type="text" id="msg" aria-label="Your message" placeholder="Type your message here" style="flex:1;min-width:200px"><button class="btn" id="send">Send</button></div>
+  <p class="note">Messages are translated to the teacher's language. Replies arrive here and as an SMS.</p></div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="hide">
+ <h1 data-i="nTeach">Teacher Zone</h1>
+ <p class="note">Only teachers can see this page.</p>
+ <div class="row" style="margin-bottom:14px">
+  <button class="chip" data-tt="guide" aria-pressed="true">How to teach</button>
+  <button class="chip" data-tt="hw" aria-pressed="false">Check homework</button>
+  <button class="chip" data-tt="ws" aria-pressed="false">Worksheets</button>
+  <button class="chip" data-tt="vid" aria-pressed="false">School videos and posts</button>
+ </div>
+ <div class="card" id="tt-guide"><h3>Teaching guide: Fractions (Class 6)</h3><ol><li>Start with a pizza example (5 min).</li><li>Show the number line video (8 min).</li><li>Pair activity with paper strips (15 min).</li><li>Exit question for the class (5 min).</li></ol><button class="btn" id="rec">⏺ Record this lesson</button> <span class="rec hide" id="recS">● Recording... it will appear in Lessons for students.</span></div>
+ <div class="card hide" id="tt-hw"><h3>Homework to check: 8-B Maths</h3>
+  <div class="row" style="justify-content:space-between"><span>Aarav K. · Exercise 4.2</span><span class="row"><button class="btn alt">Done ✓</button><button class="btn alt">Redo</button></span></div><hr style="border:0;border-top:1px solid var(--line)">
+  <div class="row" style="justify-content:space-between"><span>Diya S. · Exercise 4.2</span><span class="row"><button class="btn alt">Done ✓</button><button class="btn alt">Redo</button></span></div></div>
+ <div class="card hide" id="tt-ws"><h3>Worksheets</h3><p>📄 Fractions practice (20 questions)</p><p>📄 Decimals warm-up (10 questions)</p><button class="btn acc">Upload new worksheet</button></div>
+ <div class="card hide" id="tt-vid"><h3>School videos and posts</h3><p>🎥 Annual Day highlights</p><p>📝 Post: Science Fair winners</p><button class="btn acc">Share a new post</button></div>
+</section>
+
+<!-- AI -->
+<section id="ai" class="hide">
+ <h1 data-i="nAi">Ask Study Verse</h1>
+ <p class="note">Your helper for using the app, and for art. Ask in any language.</p>
+ <div class="card"><div class="chat" id="aichat"><div class="m">Hi! I can show you where to find marks, join a meeting, or give art ideas. Try a question below.</div></div>
+  <div class="row" style="margin:8px 0" id="sugg"></div>
+  <div class="row"><input type="text" id="aq" aria-label="Ask a question" placeholder="Type your question" style="flex:1;min-width:200px"><button class="btn" id="ask">Ask</button></div></div>
+</section>
+</main>
+</div>
+
+<script>
+const T={
+ en:{nHome:"Home",nMarks:"Marks",nAtt:"Attendance",nLessons:"Lessons",nPtm:"Meet Teacher",nTeach:"Teacher Zone",nAi:"Ask Origin",hi:"Good morning! Here is today.",evT:"Today's events",firstT:"New here? Three easy steps"},
+ hi:{nHome:"होम",nMarks:"अंक",nAtt:"उपस्थिति",nLessons:"पाठ",nPtm:"शिक्षक से मिलें",nTeach:"शिक्षक क्षेत्र",nAi:"ऑरिजिन से पूछें",hi:"सुप्रभात! आज का दिन यह है।",evT:"आज के कार्यक्रम",firstT:"नए हैं? तीन आसान कदम"},
+ te:{nHome:"హోమ్",nMarks:"మార్కులు",nAtt:"హాజరు",nLessons:"పాఠాలు",nPtm:"టీచర్‌ను కలవండి",nTeach:"టీచర్ జోన్",nAi:"ఆరిజిన్‌ను అడగండి",hi:"శుభోదయం! ఈ రోజు ఇదే.",evT:"ఈ రోజు కార్యక్రమాలు",firstT:"కొత్తవారా? మూడు సులభ దశలు"}
+};
+T.ta={nHome:"முகப்பு",nMarks:"மதிப்பெண்கள்",nAtt:"வருகை",nLessons:"பாடங்கள்",nPtm:"ஆசிரியரைச் சந்தியுங்கள்",nTeach:"ஆசிரியர் பகுதி",nAi:"ஆரிஜினிடம் கேளுங்கள்",hi:"காலை வணக்கம்! இன்றைய நாள் இதோ.",evT:"இன்றைய நிகழ்வுகள்",firstT:"புதியவரா? மூன்று எளிய படிகள்"};
+T.kn={nHome:"ಮುಖಪುಟ",nMarks:"ಅಂಕಗಳು",nAtt:"ಹಾಜರಾತಿ",nLessons:"ಪಾಠಗಳು",nPtm:"ಶಿಕ್ಷಕರನ್ನು ಭೇಟಿ ಮಾಡಿ",nTeach:"ಶಿಕ್ಷಕರ ವಿಭಾಗ",nAi:"ಆರಿಜಿನ್‌ಗೆ ಕೇಳಿ",hi:"ಶುಭೋದಯ! ಇಂದಿನ ದಿನ ಇಲ್ಲಿದೆ.",evT:"ಇಂದಿನ ಕಾರ್ಯಕ್ರಮಗಳು",firstT:"ಹೊಸಬರೇ? ಮೂರು ಸುಲಭ ಹಂತಗಳು"};
+T.mr={nHome:"मुख्यपृष्ठ",nMarks:"गुण",nAtt:"उपस्थिती",nLessons:"धडे",nPtm:"शिक्षकांना भेटा",nTeach:"शिक्षक विभाग",nAi:"ओरिजिनला विचारा",hi:"सुप्रभात! आजचा दिवस हा आहे.",evT:"आजचे कार्यक्रम",firstT:"नवीन आहात? तीन सोप्या पायऱ्या"};
+T.bn={nHome:"হোম",nMarks:"নম্বর",nAtt:"উপস্থিতি",nLessons:"পাঠ",nPtm:"শিক্ষকের সাথে দেখা করুন",nTeach:"শিক্ষক বিভাগ",nAi:"অরিজিনকে জিজ্ঞেস করুন",hi:"সুপ্রভাত! আজকের দিনটি এখানে।",evT:"আজকের অনুষ্ঠান",firstT:"নতুন? তিনটি সহজ ধাপ"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function go(id){
+ $$('main section').forEach(s=>s.classList.toggle('hide',s.id!==id));
+ $$('nav .t').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id?'page':'false'));
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+function setLang(l){
+ $$('[data-i]').forEach(n=>{const v=T[l][n.dataset.i];if(v)n.textContent=v});
+ document.documentElement.lang=l;
+}
+$('#lang').onchange=e=>setLang(e.target.value);
+$('#big').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);document.body.style.fontSize=on?'21px':'17px'};
+$('#hideTour').onclick=()=>$('#tour').classList.add('hide');
+
+$('#absBtn').onclick=()=>$('#absOk').classList.remove('hide');
+$('#join').onclick=()=>{const p=$('#pOk');p.textContent='Opening the meeting room. In the live app this starts a video call.';p.classList.remove('hide')};
+$('#slot').onclick=()=>{const p=$('#pOk');p.textContent='Booked: 6:40 PM with Mrs. Rao. You will get a reminder 15 minutes before.';p.classList.remove('hide')};
+
+function add(box,txt,me){const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=txt;box.appendChild(d);box.scrollTop=box.scrollHeight}
+function send(){const i=$('#msg'),v=i.value.trim();if(!v)return;add($('#chat'),v,1);i.value='';setTimeout(()=>add($('#chat'),'Thank you. I have read your message and will reply by tomorrow morning.'),600)}
+$('#send').onclick=send;$('#msg').onkeydown=e=>{if(e.key==='Enter')send()};
+
+const subs={Maths:['Fractions on a number line','Decimals made easy'],Science:['Plants and photosynthesis','Light and shadows'],'Social Studies':['Chapter 4: The Mughal Empire','Maps and directions']};
+let cur='Maths';
+function drawL(){
+ $('#subj').innerHTML=Object.keys(subs).map(s=>`<button class="chip" aria-pressed="${s===cur}" data-s="${s}">${s}</button>`).join('');
+ $('#vlist').innerHTML=subs[cur].map((t,i)=>`<div class="card vid"><div class="thumb">🎬</div><div style="flex:1"><h3>${t}</h3><p class="note">Recorded in class · ${12+i*7} min</p></div><button class="btn" data-t="${t}">Watch</button></div>`).join('');
+}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-s]');if(s){cur=s.dataset.s;drawL();$('#player').classList.add('hide')}
+ const w=e.target.closest('[data-t]');if(w){$('#pt').textContent=w.dataset.t;$('#player').classList.remove('hide');$('#player').scrollIntoView({behavior:'smooth'})}
+ const t=e.target.closest('[data-tt]');if(t){$$('[data-tt]').forEach(c=>c.setAttribute('aria-pressed',c===t));['guide','hw','ws','vid'].forEach(k=>$('#tt-'+k).classList.toggle('hide',k!==t.dataset.tt))}
+ const q=e.target.closest('[data-q]');if(q)ask(q.dataset.q);
+});
+drawL();
+$('#rec').onclick=()=>$('#recS').classList.remove('hide');
+
+const KB=[
+ [/mark|result|grade|score/i,'Tap Marks on the home screen. You will see each subject, the score and a progress bar.'],
+ [/attend|absent|leave/i,'Open Attendance. You can see present days and tell the class teacher about an absence.'],
+ [/ptm|meeting|teacher|miss/i,'Open Meet Teacher. Join the online PTM or, if you missed it, send a message to the teacher.'],
+ [/video|lesson|recorded|explain/i,'Open Lessons, choose a subject, then tap Watch. Every class is recorded for you.'],
+ [/art|draw|paint|colou?r/i,'Art idea: draw your favourite festival using only three colours. Start with light pencil shapes, then add one dark colour for outlines. Want another idea?'],
+ [/language|hindi|telugu|english/i,'Use the language box at the top of the page. It changes the menu and headings.'],
+ [/event|today|school/i,'Today\'s events are always at the top of the Home page.']
+];
+function ask(v){v=(v||$('#aq').value).trim();if(!v)return;add($('#aichat'),v,1);$('#aq').value='';
+ const hit=KB.find(k=>k[0].test(v));
+ setTimeout(()=>add($('#aichat'),hit?hit[1]:'I am not sure yet. Try asking about marks, attendance, lessons, meetings or art, or tap Meet Teacher to ask a person.'),500)}
+$('#ask').onclick=()=>ask();$('#aq').onkeydown=e=>{if(e.key==='Enter')ask()};
+$('#sugg').innerHTML=['Where are my marks?','How do I join the PTM?','Give me an art idea'].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join('');
+
+T.en.nAi='Ask Study Verse';T.hi.nAi='Study Verse से पूछें';T.te.nAi='Study Verse ను అడగండి';T.ta.nAi='Study Verse-இடம் கேளுங்கள்';T.kn.nAi='Study Verse ಗೆ ಕೇಳಿ';T.mr.nAi='Study Verse ला विचारा';T.bn.nAi='Study Verse-কে জিজ্ঞেস করুন';
+function view(v){['land','login','appw'].forEach(i=>$('#'+i).classList.toggle('hide',i!==v));window.scrollTo(0,0)}
+let role='Parent',live=false,isT=false,db=null;
+function enter(r){const t=live?isT:r==='Teacher';$('#navT').classList.toggle('hide',!t);$('#who').textContent=t?'Mrs. Rao · Class teacher':r==='Student'?'Aarav K. · Student, Class 8-B':'Parent of Aarav K. · Class 8-B';$$('.tonly').forEach(x=>x.classList.toggle('hide',!t));view('appw');go('home')}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;$$('[data-r]').forEach(c=>c.setAttribute('aria-pressed',c===r));return}
+ const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;
+ if(v==='form')$('#dform').scrollIntoView({behavior:'smooth'});
+ else if(v==='demo')enter('Parent');
+ else if(v==='out')view('land');
+ else view(v);
+});
+$('#lgo').onclick=()=>enter(role);
+$('#dsend').onclick=()=>{const m=$('#dmsg');m.classList.remove('hide');m.textContent=$('#dn').value.trim()?'Thank you for your interest. Online demo requests are not switched on yet.':'Please type your school name first.'};
+
+go('home');
+</script>
+</body>
+</html>
